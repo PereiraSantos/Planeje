@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:planeje/backup/component/list_backup.dart';
 import 'package:planeje/backup/controller/backup_controller.dart';
@@ -24,9 +22,9 @@ class BackupPage extends StatelessWidget {
         automaticallyImplyLeading: false,
         backgroundColor: const Color(0xffffffff),
         elevation: 0,
-        title: Text(
+        title: const Text(
           'Backup',
-          style: const TextStyle(fontSize: 18, color: Colors.black54, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18, color: Colors.black54, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -45,14 +43,13 @@ class BackupPage extends StatelessWidget {
                   child: ListenableBuilder(
                     listenable: _backupController,
                     builder: (context, child) {
-                      if (_backupController.backups.isEmpty) return Text('Nenhum backup encontrado!!!');
+                      if (_backupController.backups.isEmpty) return const Text('Nenhum backup encontrado!!!');
                       return ListBackup(
                         backups: _backupController.backups,
+                        onClickShare: (backup) => _backupController.shareFile(backup),
                         onClickDelete: (context, backup) {
-                          DialogDelete().build(context, Uri.file(backup.path).pathSegments.last, () async {
-                            final File file = File(backup.path);
-
-                            await _backupController.deletFile(file);
+                          DialogDelete().build(context, backup.name, () async {
+                            await _backupController.deletFile(backup);
 
                             return true;
                           });

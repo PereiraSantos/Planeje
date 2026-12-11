@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:planeje/backup/page/backup_page.dart';
 import 'package:planeje/credentials/page/login/login_page.dart';
 import 'package:planeje/credentials/usercases/session_manager.dart';
+import 'package:planeje/restore/page/restore_page.dart';
 import 'package:planeje/settings/utils/config_host_api.dart';
 
 import 'package:planeje/settings/utils/sync.dart';
@@ -82,6 +83,24 @@ class SettingPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                GestureDetector(
+                  onTap: () async {
+                    await Navigator.of(context).push(TransitionsBuilder.createRoute(RestorePage()));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.only(left: 25, right: 10, top: 15),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Restaurar banco',
+                          style: TextStyle(fontWeight: FontWeight.w300, color: Colors.black),
+                        ),
+                        Icon(Icons.arrow_forward_ios, size: 18, color: Colors.grey),
+                      ],
+                    ),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Divider(color: Colors.grey, thickness: 1, indent: 20, endIndent: 20),
@@ -142,7 +161,7 @@ class SettingPage extends StatelessWidget {
                   children: [
                     Container(
                       margin: EdgeInsets.only(left: 20, top: 05, bottom: 10),
-                      width: 100,
+                      width: 150,
                       child: GestureDetector(
                         onTap: () async {
                           try {
@@ -177,7 +196,7 @@ class SettingPage extends StatelessWidget {
                   children: [
                     Container(
                       margin: EdgeInsets.only(left: 20, top: 05, bottom: 05),
-                      width: 100,
+                      width: 150,
                       child: GestureDetector(
                         onTap: () async {
                           try {

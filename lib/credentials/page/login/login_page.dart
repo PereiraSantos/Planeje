@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:planeje/backup/page/backup_page.dart';
 import 'package:planeje/credentials/page/login/login_controller.dart';
 import 'package:planeje/credentials/page/register/register_page.dart';
+import 'package:planeje/restore/page/restore_page.dart';
 import 'package:planeje/utils/transitions_builder.dart';
 
 class LoginPage extends StatelessWidget {
@@ -94,6 +95,18 @@ class LoginPage extends StatelessWidget {
                       await Navigator.of(context).push(TransitionsBuilder.createRoute(BackupPage()));
                     },
                     child: const Text('Backup'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 30),
+                  child: GestureDetector(
+                    onTap: () async {
+                      final result = await Navigator.of(context).push(TransitionsBuilder.createRoute(RestorePage()));
+                      if (result == true) {
+                        _loginController.findUser(_email, _password);
+                      }
+                    },
+                    child: const Text('Restaurar banco'),
                   ),
                 ),
               ],

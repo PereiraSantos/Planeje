@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:floor/floor.dart';
+import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:planeje/annotation/datasource/dao/annotation_dao.dart';
 import 'package:planeje/credentials/datasources/dao/last_session_dao.dart';
 import 'package:planeje/credentials/datasources/dao/session_dao.dart';
@@ -85,10 +88,34 @@ abstract class AppDatabase extends FloorDatabase {
   GoalDAO get goalDAO;
 }
 
+bool _desktopDatabasePathConfigured = false;
+
+Future<void> _configureDesktopDatabasePath() async {
+  if (_desktopDatabasePathConfigured || kIsWeb) return;
+  if (Platform.isLinux || Platform.isWindows || Platform.isMacOS) {
+    final Directory supportDir = await getApplicationSupportDirectory();
+    final Directory dbDir = Directory('${supportDir.path}/databases');
+    if (!await dbDir.exists()) {
+      await dbDir.create(recursive: true);
+    }
+    await sqfliteDatabaseFactory.setDatabasesPath(dbDir.path);
+  }
+  _desktopDatabasePathConfigured = true;
+}
+
+Future<String> getDatabaseFilePath() async {
+  await _configureDesktopDatabasePath();
+  final String path = await sqfliteDatabaseFactory.getDatabasePath('app_database.db');
+  if (await File(path).exists() || !Platform.isAndroid) return path;
+  return '/data/data/com.br.planeje/databases/app_database.db';
+}
+
 Future<AppDatabase> migrationDatabase() async {
+  await _configureDesktopDatabasePath();
   return await $FloorAppDatabase.databaseBuilder('app_database.db').addMigrations([migration1to2, migration2to3, migration3to4, migration4to5]).build();
 }
 
 Future<AppDatabase> getInstance() async {
+  await _configureDesktopDatabasePath();
   return await $FloorAppDatabase.databaseBuilder('app_database.db').build();
 }

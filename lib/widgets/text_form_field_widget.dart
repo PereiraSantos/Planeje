@@ -59,7 +59,7 @@ class TextFormFieldWidget extends StatelessWidget {
         autofocus: autofocus ?? true,
         keyboardType: keyboardType,
         inputFormatters: inputFormatter,
-        enableInteractiveSelection: false,
+        enableInteractiveSelection: true,
         textCapitalization: TextCapitalization.sentences,
         style: TextStyle(fontSize: fontSize!, color: Colors.black54),
         decoration: InputDecoration(
